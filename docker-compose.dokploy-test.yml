@@ -21,6 +21,8 @@ services:
       context: .
       dockerfile: Dockerfile.backend
     restart: unless-stopped
+    env_file:
+      - ./.env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.prod
     depends_on:
